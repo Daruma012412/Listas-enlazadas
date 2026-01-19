@@ -1,0 +1,95 @@
+using System;
+
+class Nodo
+{
+    public int dato;
+    public Nodo siguiente;
+
+    public Nodo(int dato)
+    {
+        this.dato = dato;
+        this.siguiente = null;
+    }
+}
+
+class ListaEnlazada
+{
+    public Nodo cabeza;
+
+    // Agregar al final
+    public void Agregar(int dato)
+    {
+        Nodo nuevo = new Nodo(dato);
+        if (cabeza == null)
+            cabeza = nuevo;
+        else
+        {
+            Nodo actual = cabeza;
+            while (actual.siguiente != null)
+                actual = actual.siguiente;
+            actual.siguiente = nuevo;
+        }
+    }
+
+    // Mostrar lista
+    public void Mostrar()
+    {
+        Nodo actual = cabeza;
+        while (actual != null)
+        {
+            Console.Write(actual.dato + " -> ");
+            actual = actual.siguiente;
+        }
+        Console.WriteLine("null");
+    }
+
+    // Ejercicio 1: Contar elementos
+    public int ContarElementos()
+    {
+        int contador = 0;
+        Nodo actual = cabeza;
+        while (actual != null)
+        {
+            contador++;
+            actual = actual.siguiente;
+        }
+        return contador;
+    }
+
+    // Ejercicio 2: Invertir lista
+    public void Invertir()
+    {
+        Nodo anterior = null;
+        Nodo actual = cabeza;
+        while (actual != null)
+        {
+            Nodo siguiente = actual.siguiente;
+            actual.siguiente = anterior;
+            anterior = actual;
+            actual = siguiente;
+        }
+        cabeza = anterior;
+    }
+}
+
+class Program
+{
+    static void Main()
+    {
+        ListaEnlazada lista = new ListaEnlazada();
+
+        // Agregar elementos
+        lista.Agregar(10);
+        lista.Agregar(20);
+        lista.Agregar(30);
+
+        Console.WriteLine("Lista original:");
+        lista.Mostrar();
+
+        Console.WriteLine("Número de elementos: " + lista.ContarElementos());
+
+        lista.Invertir();
+        Console.WriteLine("Lista invertida:");
+        lista.Mostrar();
+    }
+}
